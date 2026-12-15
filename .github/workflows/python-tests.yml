@@ -1,0 +1,31 @@
+name: Python package tests
+
+# Runs langchain-meko's unit tests on every PR and push to main that touches the
+# package, on the oldest and newest Python the package supports.
+on:
+  pull_request:
+    paths: ["packages/python/**", ".github/workflows/python-tests.yml"]
+  push:
+    branches: [main]
+    paths: ["packages/python/**", ".github/workflows/python-tests.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[test]'
+      - run: python -m pytest -q

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-meko"
+version = "0.1.0"
+description = "Meko, the context engine for AI agents, for LangChain: one middleware gives an agent memory across sessions."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Yugabyte" }]
+keywords = ["langchain", "meko", "context-engine", "ai-agents", "memory", "mcp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries",
+]
+# langchain: create_agent and the middleware API (1.x). mcp: the streamable-HTTP
+# client calls used to reach Meko.
+dependencies = [
+  "langchain>=1.0,<2",
+  "langchain-core>=1.0,<2",
+  "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+"Get an API key" = "https://cloud.mekodata.ai"
+Homepage = "https://github.com/yugabyte/yugabyte-langchain-meko"
+Source = "https://github.com/yugabyte/yugabyte-langchain-meko/tree/main/packages/python"
+Meko = "https://mekodata.ai"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_meko"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

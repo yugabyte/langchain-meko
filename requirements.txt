@@ -1,0 +1,4 @@
+langchain-meko==0.1.0
+langchain==1.7.0
+langchain-openai==1.8.10
+langchain-anthropic==1.9.1

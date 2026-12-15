@@ -1,0 +1,38 @@
+name: End-to-end (Meko Cloud)
+
+# The release test: the demo agent tells Meko a fact in one session and recalls it
+# in a new one, against Meko Cloud and a real LLM. It runs before every release
+# (publish-python.yml calls it), nightly, and on demand. It reads three repository
+# secrets: MEKO_API_KEY, MEKO_DATAPACK_ID (a datapack kept for this test) and
+# OPENAI_API_KEY. Each run costs a few LLM calls.
+on:
+  workflow_call:
+    secrets:
+      MEKO_API_KEY: { required: true }
+      MEKO_DATAPACK_ID: { required: true }
+      OPENAI_API_KEY: { required: true }
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The demo runs on this commit's package, not the released one, so a
+      # release is tested before it is published.
+      - run: |
+          grep -v '^langchain-meko' requirements.txt > "$RUNNER_TEMP/requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/requirements.txt" -e packages/python pytest
+      - run: python -m pytest e2e -q -rs
+        env:
+          MEKO_API_KEY: ${{ secrets.MEKO_API_KEY }}
+          MEKO_DATAPACK_ID: ${{ secrets.MEKO_DATAPACK_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
