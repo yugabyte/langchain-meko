@@ -31,6 +31,22 @@ jobs:
       - run: |
           grep -v '^langchain-meko' requirements.txt > "$RUNNER_TEMP/requirements.txt"
           python -m pip install -r "$RUNNER_TEMP/requirements.txt" -e packages/python pytest
+      # The test skips itself without these, which would leave this job green
+      # without testing anything. Fail instead, so a green run means it ran.
+      - name: Require the release-test secrets
+        run: |
+          missing=""
+          for k in MEKO_API_KEY MEKO_DATAPACK_ID OPENAI_API_KEY; do
+            [ -n "${!k}" ] || missing="$missing $k"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Repository secrets not set:$missing"
+            exit 1
+          fi
+        env:
+          MEKO_API_KEY: ${{ secrets.MEKO_API_KEY }}
+          MEKO_DATAPACK_ID: ${{ secrets.MEKO_DATAPACK_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - run: python -m pytest e2e -q -rs
         env:
           MEKO_API_KEY: ${{ secrets.MEKO_API_KEY }}
