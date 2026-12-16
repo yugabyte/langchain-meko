@@ -144,8 +144,8 @@ You need:
 ### 6.1 Python environment
 
 ```bash
-git clone https://github.com/yugabyte/yugabyte-langchain-meko.git
-cd yugabyte-langchain-meko
+git clone https://github.com/yugabyte/langchain-meko.git
+cd langchain-meko
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

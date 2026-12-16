@@ -29,8 +29,8 @@ test = ["pytest>=8", "pytest-asyncio>=0.24"]
 
 [project.urls]
 "Get an API key" = "https://cloud.mekodata.ai"
-Homepage = "https://github.com/yugabyte/yugabyte-langchain-meko"
-Source = "https://github.com/yugabyte/yugabyte-langchain-meko/tree/main/packages/python"
+Homepage = "https://github.com/yugabyte/langchain-meko"
+Source = "https://github.com/yugabyte/langchain-meko/tree/main/packages/python"
 Meko = "https://mekodata.ai"
 
 [tool.hatch.build.targets.wheel]
